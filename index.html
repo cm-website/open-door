@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open-Door — Find Help, Instantly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            background: #0a0e1a;
+            color: #ffffff;
+        }
+
+        section {
+            min-height: 100vh;
+            scroll-margin-top: 100px;
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 14px 28px;
+            background: rgba(10, 14, 26, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 50px;
+            border: 1px solid rgba(96, 160, 192, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .navbar-brand img {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .navbar-brand span {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            letter-spacing: 0.2px;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            color: #60a0c0;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 26, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 28px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: #60a0c0;
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* ============ HERO ============ */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 120px;
+            padding-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(96, 160, 192, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(192, 192, 224, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 30% at 10% 60%, rgba(224, 128, 64, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(96, 160, 192, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(96, 160, 192, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 720px;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 32px;
+            object-fit: contain;
+            margin-bottom: 28px;
+            box-shadow:
+                0 0 0 1px rgba(96, 160, 192, 0.2),
+                0 20px 60px rgba(96, 160, 192, 0.2),
+                0 8px 24px rgba(0, 0, 0, 0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(96, 160, 192, 0.1);
+            border: 1px solid rgba(96, 160, 192, 0.25);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #60a0c0;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 68px;
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .hero-title span {
+            color: #60a0c0;
+        }
+
+        .hero-tagline {
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 540px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .download-buttons a {
+            display: inline-block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .download-buttons a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(96, 160, 192, 0.25);
+        }
+
+        .download-buttons img {
+            height: 52px;
+            display: block;
+        }
+
+        .scroll-indicator {
+            margin-top: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            animation: bounce 2.5s ease-in-out infinite;
+        }
+
+        .scroll-indicator svg {
+            opacity: 0.4;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        /* ============ FEATURES / CAROUSEL ============ */
+        #features {
+            min-height: 100vh;
+            background: #070b16;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 100%, rgba(96, 160, 192, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #60a0c0;
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            font-size: 42px;
+            font-weight: 600;
+            color: #ffffff;
+            text-align: center;
+            letter-spacing: -1px;
+            margin-bottom: 60px;
+        }
+
+        .section-heading span {
+            color: #60a0c0;
+        }
+
+        .carousel-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            max-height: 640px;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel {
+            position: relative;
+            width: 280px;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 280px;
+            height: auto;
+            max-height: 580px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            max-height: 580px;
+            object-fit: contain;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(96, 160, 192, 0.1);
+            display: block;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+            z-index: 10;
+            pointer-events: auto;
+        }
+
+        .carousel-slide.prev {
+            opacity: 0.5;
+            transform: translate(-130%, -50%) scale(0.78) rotateY(28deg);
+            z-index: 5;
+        }
+
+        .carousel-slide.next {
+            opacity: 0.5;
+            transform: translate(30%, -50%) scale(0.78) rotateY(-28deg);
+            z-index: 5;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(96, 160, 192, 0.12);
+            border: 1px solid rgba(96, 160, 192, 0.25);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 20;
+            backdrop-filter: blur(8px);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(96, 160, 192, 0.25);
+            border-color: rgba(96, 160, 192, 0.5);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .carousel-btn.left-btn {
+            left: 0;
+        }
+
+        .carousel-btn.right-btn {
+            right: 0;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 32px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .carousel-dot.active {
+            background: #60a0c0;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* ============ WHAT YOU CAN FIND ============ */
+        #services {
+            min-height: 100vh;
+            background: #0a0e1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(96, 160, 192, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            max-width: 1100px;
+            width: 100%;
+            margin-top: 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(96, 160, 192, 0.12);
+            border-radius: 20px;
+            padding: 24px 20px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .service-card:hover {
+            background: rgba(96, 160, 192, 0.08);
+            border-color: rgba(96, 160, 192, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(96, 160, 192, 0.1);
+        }
+
+        .service-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .service-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .service-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.5;
+        }
+
+        /* ============ MISSION ============ */
+        #mission {
+            min-height: 100vh;
+            background: #060a14;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 60% at 20% 50%, rgba(96, 160, 192, 0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 80% 50%, rgba(224, 128, 64, 0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .mission-content {
+            max-width: 860px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mission-quote {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #60a0c0;
+            margin-bottom: 32px;
+        }
+
+        .mission-text {
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1.25;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: -1px;
+        }
+
+        .mission-text .accent {
+            color: #60a0c0;
+        }
+
+        .mission-text .accent-warm {
+            color: #e08040;
+        }
+
+        .mission-sub {
+            margin-top: 32px;
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.7;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============ FOUNDER ============ */
+        #about {
+            min-height: 100vh;
+            background: #0a0e1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(96, 160, 192, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .founder-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(96, 160, 192, 0.15);
+            border-radius: 32px;
+            padding: 60px 48px;
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+
+        .founder-img-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 28px;
+        }
+
+        .founder-img-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #60a0c0, #c0c0e0, #e08040);
+            z-index: -1;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .founder-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 4px solid #0a0e1a;
+            background: #111827;
+            display: block;
+        }
+
+        .founder-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #60a0c0;
+            margin-bottom: 12px;
+        }
+
+        .founder-name {
+            font-size: 34px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .founder-title {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .founder-bio {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.75;
+            font-weight: 400;
+        }
+
+        .founder-divider {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #60a0c0, #c0c0e0);
+            border-radius: 2px;
+            margin: 20px auto;
+        }
+
+        /* ============ DOWNLOAD CTA ============ */
+        #download {
+            min-height: 100vh;
+            background: #060a14;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 50%, rgba(96, 160, 192, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(96, 160, 192, 0.08) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
+        }
+
+        .cta-content {
+            text-align: center;
+            max-width: 680px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #60a0c0;
+            margin-bottom: 20px;
+        }
+
+        .cta-title {
+            font-size: 60px;
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #60a0c0 50%, #c0c0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 44px;
+            line-height: 1.6;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: #040710;
+            border-top: 1px solid rgba(96, 160, 192, 0.1);
+            padding: 40px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .footer-brand img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .footer-brand span {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .footer-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .footer-email a {
+            color: #60a0c0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        .footer-email a:hover {
+            opacity: 0.7;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ============ ANIMATE ON SCROLL ============ */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 40px;
+                letter-spacing: -1px;
+            }
+
+            .hero-tagline {
+                font-size: 16px;
+            }
+
+            .hero-logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .mission-text {
+                font-size: 26px;
+            }
+
+            .cta-title {
+                font-size: 38px;
+            }
+
+            .section-heading {
+                font-size: 30px;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .carousel-container {
+                height: 55vh;
+            }
+
+            .carousel-slide img {
+                max-height: 420px;
+            }
+
+            .carousel-btn.left-btn {
+                left: -8px;
+            }
+
+            .carousel-btn.right-btn {
+                right: -8px;
+            }
+
+            .founder-card {
+                padding: 40px 28px;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 32px 24px;
+            }
+
+            .footer-right {
+                align-items: center;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .service-card {
+                padding: 18px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar">
+        <a href="#home" class="navbar-brand">
+            <img src="logo.png" alt="Open-Door Logo">
+            <span>Open-Door</span>
+        </a>
+        <ul class="navbar-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#download">Download</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- ============ MOBILE MENU ============ -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#features" class="mobile-link">Features</a>
+        <a href="#mission" class="mobile-link">Mission</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#download" class="mobile-link">Download</a>
+    </div>
+
+    <!-- ============ HERO ============ -->
+    <section id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge animate-on-scroll">
+                ● Free & Anonymous
+            </div>
+            <img src="logo.png" alt="Open-Door" class="hero-logo animate-on-scroll delay-1">
+            <h1 class="hero-title animate-on-scroll delay-2">Open-<span>Door</span></h1>
+            <p class="hero-tagline animate-on-scroll delay-3">
+                Instant access to nearby shelters, food, medical care, and more — no account, no ID, no barriers.
+            </p>
+            <div class="download-buttons animate-on-scroll delay-4">
+                <a href="https://apps.apple.com/us/app/open-door/id6762033103" target="_blank" rel="noopener">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+                </a>
+            </div>
+            <div class="scroll-indicator animate-on-scroll delay-5">
+                <span>Scroll to explore</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURES / CAROUSEL ============ -->
+    <section id="features">
+        <div class="features-bg"></div>
+        <div class="section-label animate-on-scroll">App Experience</div>
+        <h2 class="section-heading animate-on-scroll delay-1">See It In <span>Action</span></h2>
+        <div class="carousel-wrapper animate-on-scroll delay-2">
+            <div class="carousel-container" id="carouselContainer">
+                <button class="carousel-btn left-btn" id="prevBtn" aria-label="Previous slide">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <div class="carousel">
+                    <div class="carousel-slide" data-index="0">
+                        <img src="appSS/screenshot1.png" alt="App Screenshot 1">
+                    </div>
+                    <div class="carousel-slide" data-index="1">
+                        <img src="appSS/screenshot2.png" alt="App Screenshot 2">
+                    </div>
+                    <div class="carousel-slide" data-index="2">
+                        <img src="appSS/screenshot3.png" alt="App Screenshot 3">
+                    </div>
+                    <div class="carousel-slide" data-index="3">
+                        <img src="appSS/screenshot4.png" alt="App Screenshot 4">
+                    </div>
+                </div>
+                <button class="carousel-btn right-btn" id="nextBtn" aria-label="Next slide">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="carousel-dots" id="carouselDots">
+                <button class="carousel-dot" data-dot="0" aria-label="Go to slide 1"></button>
+                <button class="carousel-dot" data-dot="1" aria-label="Go to slide 2"></button>
+                <button class="carousel-dot" data-dot="2" aria-label="Go to slide 3"></button>
+                <button class="carousel-dot" data-dot="3" aria-label="Go to slide 4"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services">
+        <div class="services-bg"></div>
+        <div class="section-label animate-on-scroll">What You'll Find</div>
+        <h2 class="section-heading animate-on-scroll delay-1">Everything You <span>Need</span></h2>
+        <div class="services-grid">
+            <div class="service-card animate-on-scroll delay-1">
+                <span class="service-icon">🏠</span>
+                <div class="service-name">Shelters</div>
+                <div class="service-desc">Emergency overnight shelters and transitional housing near you</div>
+            </div>
+            <div class="service-card animate-on-scroll delay-2">
+                <span class="service-icon">🍽️</span>
+                <div class="service-name">Food</div>
+                <div class="service-desc">Food banks, free meal programs, and food delivery — real data from 211 Ontario</div>
+            </div>
+            <div class="service-card animate-on-scroll delay-3">
+                <span class="service-icon">🏥</span>
+                <div class="service-name">Medical</div>
+                <div class="service-desc">Free and low-cost walk-in clinics, community health centres, and hospitals</div>
+            </div>
+            <div class="service-card animate-on-scroll delay-4">
+                <span class="service-icon">🚿</span>
+                <div class="service-name">Hygiene</div>
+                <div class="service-desc">Public showers, laundry facilities, and accessible washrooms</div>
+            </div>
+            <div class="service-card animate-on-scroll delay-1">
+                <span class="service-icon">🚌</span>
+                <div class="service-name">Transportation</div>
+                <div class="service-desc">Nearby TTC and GO Transit stations to keep you moving</div>
+            </div>
+            <div class="service-card animate-on-scroll delay-2">
+                <span class="service-icon">⚖️</span>
+                <div class="service-name">Legal Aid</div>
+                <div class="service-desc">Free legal clinics for low-income residents — no ID required</div>
+            </div>
+            <div class="service-card animate-on-scroll delay-3">
+                <span class="service-icon">💼</span>
+                <div class="service-name">Employment</div>
+                <div class="service-desc">Job training, resume help, and placement programs</div>
+            </div>
+            <div class="service-card animate-on-scroll delay-4">
+                <span class="service-icon">🧠</span>
+                <div class="service-name">Mental Health</div>
+                <div class="service-desc">Crisis centres, counselling, and peer support networks</div>
+            </div>
+            <div class="service-card animate-on-scroll delay-1">
+                <span class="service-icon">☕</span>
+                <div class="service-name">Drop-in Centres</div>
+                <div class="service-desc">Safe spaces with meals, clothing, computers, and phone access</div>
+            </div>
+            <div class="service-card animate-on-scroll delay-2">
+                <span class="service-icon">👕</span>
+                <div class="service-name">Clothing</div>
+                <div class="service-desc">Free clothing banks and emergency clothing distribution programs</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ MISSION ============ -->
+    <section id="mission">
+        <div class="mission-bg"></div>
+        <div class="mission-content">
+            <p class="mission-quote animate-on-scroll">Our Mission</p>
+            <h2 class="mission-text animate-on-scroll delay-1">
+                No one should be turned away from help because they <span class="accent">lack a phone</span>, an <span class="accent">ID</span>, or a <span class="accent-warm">place to call home.</span>
+            </h2>
+            <p class="mission-sub animate-on-scroll delay-2">
+                Open-Door was built on one belief: access to essential services is a human right, not a privilege. By meeting people exactly where they are — in transit stations, in moments of crisis — we remove every barrier between a person and the help they deserve.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ FOUNDER ============ -->
+    <section id="about">
+        <div class="about-bg"></div>
+        <div class="founder-card animate-on-scroll">
+            <p class="founder-label">Meet the Founder</p>
+            <div class="founder-img-wrapper">
+                <img src="logo.png" alt="Daniel Cui" class="founder-img">
+            </div>
+            <h3 class="founder-name">Daniel Cui</h3>
+            <p class="founder-title">Student Entrepreneur & Developer</p>
+            <div class="founder-divider"></div>
+            <p class="founder-bio">
+                Daniel is a high school student entrepreneur who believes technology should serve those who need it most. Driven by empathy and a passion for social impact, he built Open-Door to bridge the gap between vulnerable communities and the life-changing resources available to them. His work is proof that meaningful change doesn't wait for adulthood.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ DOWNLOAD CTA ============ -->
+    <section id="download">
+        <div class="cta-bg"></div>
+        <div class="cta-glow"></div>
+        <div class="cta-content">
+            <p class="cta-label animate-on-scroll">Available Now</p>
+            <h2 class="cta-title animate-on-scroll delay-1">Ready to Open the Door?</h2>
+            <p class="cta-subtitle animate-on-scroll delay-2">
+                Download Open-Door for free and connect to the resources you need — instantly, anonymously, and without a barrier in sight.
+            </p>
+            <div class="download-buttons animate-on-scroll delay-3">
+                <a href="https://apps.apple.com/us/app/open-door/id6762033103" target="_blank" rel="noopener">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <a href="#home" class="footer-brand">
+            <img src="logo.png" alt="Open-Door Logo">
+            <span>Open-Door</span>
+        </a>
+        <div class="footer-right">
+            <div class="footer-email">
+                <a href="mailto:hello@codingmind.com">hello@codingmind.com</a>
+            </div>
+            <p class="footer-copy">© 2026 Open-Door. Created by Daniel Cui.</p>
+        </div>
+    </footer>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // ---- CAROUSEL ----
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        let autoPlay;
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index === (currentSlide - 1 + totalSlides) % totalSlides) {
+                    slide.classList.add('prev');
+                } else if (index === (currentSlide + 1) % totalSlides) {
+                    slide.classList.add('next');
+                }
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function startAutoPlay() {
+            autoPlay = setInterval(nextSlide, 4000);
+        }
+
+        function stopAutoPlay() {
+            clearInterval(autoPlay);
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            nextSlide();
+            stopAutoPlay();
+            startAutoPlay();
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            prevSlide();
+            stopAutoPlay();
+            startAutoPlay();
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentSlide = parseInt(dot.dataset.dot);
+                updateCarousel();
+                stopAutoPlay();
+                startAutoPlay();
+            });
+        });
+
+        const carouselContainer = document.getElementById('carouselContainer');
+        carouselContainer.addEventListener('mouseenter', stopAutoPlay);
+        carouselContainer.addEventListener('mouseleave', startAutoPlay);
+
+        updateCarousel();
+        startAutoPlay();
+
+        // ---- HAMBURGER MENU ----
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileClose = document.getElementById('mobileClose');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        mobileClose.addEventListener('click', closeMobileMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileMenu();
+            });
+        });
+
+        // ---- SMOOTH SCROLL ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ---- INTERSECTION OBSERVER ----
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ---- ACTIVE NAV LINK ON SCROLL ----
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.navbar-links a');
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.4 });
+
+        sections.forEach(section => navObserver.observe(section));
+    </script>
+
+</body>
+</html>
